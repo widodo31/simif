@@ -1,0 +1,44 @@
+services:
+  # 1. Aplikasi Web SIMIF
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: simif_web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+
+  # 2. Database MySQL
+  db:
+    image: mysql:8.0
+    container_name: simif_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3307:3306"
+    volumes:
+      - simif_data:/var/lib/mysql
+
+  # 3. phpmyadmin
+  phpmyadmin:
+    image: phpmyadmin:5.2.3-apache
+    container_name: simif_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      - db
+  
+  # 4. Penyimpanan database
+volumes:
+  simif_data:

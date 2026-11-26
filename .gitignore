@@ -1,0 +1,15 @@
+# Environment / credentials
+.env
+
+# Composer dependencies
+/vendor/
+
+# logs
+/Storage/logs/*log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+#IDE
+.idea/
