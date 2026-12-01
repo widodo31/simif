@@ -1,11 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h3>berhasil dijalankan</h3>
-</body>
-</html>
+<?php
+session_start();
+require_once __DIR__ . '/../app/core/router.php';
+require_once __DIR__ . '/../app/controllers/authController.php';
+
+// Membuat Object router
+$router = new Router();
+
+//Mendaftarka route
+require_once __DIR__ . '/../routes/web.php';
+
+//var_dump($router);
+
+//Menjalankan Router
+$router->dispatch();
