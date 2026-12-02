@@ -2,6 +2,11 @@
 declare(strict_types=1);
 class AuthController{
     public function login(): void{
+        // Pemeriksaan apakah pengguna sudah login
+        if(isset($_SESSION['user'])){
+            header('Location: /dashboard');
+            exit;
+        }
         require_once __DIR__ . '/../view/auth/login.php';
 
     }
@@ -37,7 +42,35 @@ class AuthController{
             'username' => $user['username'],
             'email' => $user['email']
         ];
-        echo "Login berhasil!!!";
+        //echo "Login berhasil!!!";
+        header("Location: /dashboard");
 
+    }
+
+    public function logout():void{
+        // Menghapus seluruh data session
+        $_SESSION = [];
+
+        // Menghapus cookie session
+        if(ini_get('session.use_cookies')){
+            $params = session_get_cookie_params();
+
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $params['path'],
+                $params['domain'],
+                $params['secure'],
+                $params['httponly']
+            );
+        }
+
+        // Mengakhiri session
+        session_destroy();
+
+        // Kembali ke halaman login
+        header('Location: /login');
+        exit;
     }
 }
